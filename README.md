@@ -11,9 +11,10 @@ RISC-Toy ISA의 23개 명령어를 처리하는 프로세서를 설계했습니�
 - **Development Language:** Verilog HDL
 - **Architecture:** 5-Stage Pipeline
 - **Course:** 경희대학교 디지털시스템설계실험 (EE361), 2024년 1학기
-- **Project Type:** 학부 팀 프로젝트
-- **Role:** 역할을 나누지 않고 공동 작업 (ID · EX · MEM/WB 중심으로 참여)
-
+- **Project Type:** 2인 팀 학부 프로젝트
+- **Role:** 공동작업 (ID · EX · MEM/WB 중심으로 참여)
+- **Duration:** 2weeks
+  
 ## 2. Design Specification
 
 | 항목 | 내용 |
@@ -24,7 +25,7 @@ RISC-Toy ISA의 23개 명령어를 처리하는 프로세서를 설계했습니�
 | Register File | 32-bit × 32 (제공 모델 사용) |
 | Memory | 명령어·데이터 메모리 분리, 동기식 SRAM (제공 모델 사용) |
 | Data Hazard | Forwarding |
-| Control Hazard | 2-cycle Stall, 1 Delay Slot |
+| Control Hazard | Stall |
 
 ### Instruction Set
 
@@ -153,11 +154,3 @@ prj.RISC_TOY/
 | `prj2.f` | 시뮬레이션 파일 목록 |
 | `custom test codes/` | 직접 작성한 테스트 프로그램 |
 
-## 8. Notes
-
-프로젝트를 다시 검토하며 확인한 한계와 개선 방향입니다.
-
-- Stall 중 delay slot 명령어가 반복 실행됨 → bubble 삽입 필요
-- Load한 값을 바로 사용하는 경우를 처리하지 못함 → load-use stall 필요
-- Store 데이터에 Forwarding이 적용되지 않음
-- `BRL`, `LDR`, `STR`의 기준 PC가 명세(PC+4)와 다름
